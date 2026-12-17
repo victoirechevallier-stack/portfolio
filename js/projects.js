@@ -1,0 +1,167 @@
+/* ==========================================================================
+   ⬇️  C'EST ICI QUE TU MODIFIES TON CONTENU  ⬇️
+   --------------------------------------------------------------------------
+   Pour chaque projet :
+   - youtubeId   : l'identifiant YouTube de la vidéo.
+                   Dans https://youtu.be/2rMSFUkG7C4 → c'est "2rMSFUkG7C4"
+                   Dans https://youtube.com/shorts/W-9VuntvOms → "W-9VuntvOms"
+   - videos      : (à la place de youtubeId) pour un DUO ou une SÉRIE :
+                   plusieurs vidéos regroupées dans une seule vignette.
+                   label = le nom de chaque version, affiché dans le lecteur.
+                   La vignette affiche l'image de la PREMIÈRE vidéo de la liste.
+                   videos: [
+                     { youtubeId: "xxxx", label: "Christmas" },
+                     { youtubeId: "yyyy", label: "August" }
+                   ]
+   - client      : la marque ou la production
+   - title       : le titre du film
+   - role        : ton rôle (ex : "Director, DoP")
+   - category    : "commercial" (Commercial & Brand) ou "narrative" (Narrative)
+                   ou les deux : ["commercial", "narrative"]
+   - format      : "horizontal" (16:9) ou "vertical" (9:16)
+   - year        : l'année
+   - description : 1 ou 2 phrases sur le projet (affichées dans le lecteur)
+   - featured    : true = le projet apparaît dans "Selected works" sur la Home
+                   (les 6 premiers marqués true sont affichés)
+   - thumbnail   : (optionnel) chemin d'une image perso, ex : "assets/chanel.jpg"
+                   Si vide, la miniature YouTube est utilisée automatiquement.
+
+   L'ordre de la liste = l'ordre d'affichage sur le site.
+   Les textes entre [crochets] sont à compléter.
+   ========================================================================== */
+
+const SHOWREEL = {
+  youtubeId: "2rMSFUkG7C4",
+  // (optionnel) Une boucle courte de 15–30 s, muette, en .mp4, pour le fond de
+  // la Home. Si vide, la bande-démo YouTube est utilisée en fond.
+  // Exemple : "assets/showreel-loop.mp4"
+  loopVideo: ""
+};
+
+const PROJECTS = [
+  {
+    // DUO : une même pub, deux versions
+    videos: [
+      { youtubeId: "bvGEuuMzJfc", label: "August" },
+      { youtubeId: "HaUALdnqMPQ", label: "Christmas" }
+    ],
+    client: "Cheerz",
+    title: "Advertising Campaign 2025",
+    role: "Direction, Post-production",
+    category: "commercial",
+    format: "horizontal",
+    year: "2025",
+    description: "One commercial, two variants: Cheerz's 2025 campaign, released in August and adapted for Christmas — family moments shared around a photo book.",
+    featured: true,
+    thumbnail: ""
+  },
+  {
+    youtubeId: "iTnPeitEMEY",
+    client: "OCUS",
+    title: "Behind The Lens — A Photographer's Journey",
+    role: "Production, Art Direction",
+    category: ["commercial", "narrative"],
+    format: "horizontal",
+    year: "2022",
+    description: "A documentary-style brand film for OCUS, following a photographer at work.",
+    featured: true,
+    thumbnail: ""
+  },
+  {
+    youtubeId: "CWvtndda9Po",
+    client: "Showreel",
+    title: "DOP Showreel — Narrative",
+    role: "Cinematography",
+    category: "narrative",
+    format: "horizontal",
+    year: "[Year]",
+    description: "A selection of narrative work as director of photography.",
+    featured: true,
+    thumbnail: ""
+  },
+  {
+    // SÉRIE : 3 films d'une même campagne
+    videos: [
+      { youtubeId: "1FB9Vsziw8E", label: "Part 1" },
+      { youtubeId: "_Nxv8w2eLZo", label: "Part 2" },
+      { youtubeId: "diE9L-Hoy6o", label: "Part 3" }
+    ],
+    client: "Cheerz",
+    title: "Advertising Campaign 2022",
+    role: "Direction & Cinematography, Post-production",
+    category: "commercial",
+    format: "horizontal",
+    year: "2022",
+    description: "A three-film campaign for Cheerz, built around family celebrations.",
+    featured: true,
+    thumbnail: ""
+  },
+  {
+    youtubeId: "ikjCUe_uwpg",
+    client: "Chanel",
+    title: "7L by Chanel — Stéphane Guénier's Talk",
+    role: "Direction & Cinematography, Post-production",
+    category: "commercial",
+    format: "vertical",
+    year: "2023",
+    description: "A vertical talk format for 7L, the Paris bookshop by Chanel.",
+    featured: true,
+    thumbnail: ""
+  },
+  {
+    youtubeId: "QAbq5SVr-Zc",
+    client: "AI Short Film",
+    title: "2026, A Space Oddy-Slay",
+    role: "Direction",
+    category: "narrative",
+    format: "horizontal",
+    year: "2026",
+    description: "A narrative short film made 100% with AI.",
+    featured: true,
+    thumbnail: ""
+  },
+  {
+    // DUO : deux billboards TV
+    videos: [
+      { youtubeId: "LCYOaPnVBcE", label: "TV Billboard" },
+      { youtubeId: "sushl65LQkM", label: "Christmas TV Billboard" }
+    ],
+    client: "Cheerz",
+    title: "TV Billboards 2024",
+    role: "Direction & Cinematography, Post-production",
+    category: "commercial",
+    format: "horizontal",
+    year: "2024",
+    description: "Two TV billboards for Cheerz, including a Christmas edition.",
+    featured: false,
+    thumbnail: ""
+  },
+  {
+    // DUO vertical : les deux films Valentine's Day 2025
+    videos: [
+      { youtubeId: "nQYpMlLfgDU", label: "Part 1" },
+      { youtubeId: "Z1CrYCUAU88", label: "Part 2" }
+    ],
+    client: "Cheerz",
+    title: "Valentine's Day Digital Campaign 2025",
+    role: "Direction & Cinematography, Post-production",
+    category: "commercial",
+    format: "vertical",
+    year: "2025",
+    description: "Two vertical films for Cheerz's Valentine's Day 2025 social media campaign.",
+    featured: false,
+    thumbnail: ""
+  },
+  {
+    youtubeId: "0EWEM9fN7tk",
+    client: "Cheerz",
+    title: "Valentine's Day Teaser 2026",
+    role: "Direction & Cinematography, Post-production",
+    category: "commercial",
+    format: "vertical",
+    year: "2026",
+    description: "A vertical teaser for Cheerz's Valentine's Day 2026 campaign.",
+    featured: false,
+    thumbnail: ""
+  }
+];
