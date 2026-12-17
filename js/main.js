@@ -415,7 +415,7 @@
     if (!hero || !heroReady) return;
     hero.classList.remove("is-idle");
     clearTimeout(idleTimer);
-    idleTimer = setTimeout(goIdle, 3500);
+    idleTimer = setTimeout(goIdle, 2500);
   }
   function heroStarted(delay) {
     if (!hero || !heroMode || heroReady) return;
@@ -435,7 +435,7 @@
       v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
       v.setAttribute("aria-hidden", "true");
       heroVideo.appendChild(v);
-      v.addEventListener("playing", () => heroStarted(800), { once: true });
+      v.addEventListener("playing", () => heroStarted(2000), { once: true });
       if (reduceMotion.matches) v.pause();
     } else {
       const id = SHOWREEL.youtubeId;
@@ -448,7 +448,8 @@
       heroVideo.appendChild(f);
       // Sans l'API YouTube on ne sait pas exactement quand la vidéo démarre :
       // on attend le chargement du lecteur + un petit délai
-      f.addEventListener("load", () => heroStarted(2500), { once: true });
+      // Effacement environ 2 s après l'ouverture de la page (au moins 0,5 s après l'arrivée du lecteur)
+      f.addEventListener("load", () => heroStarted(Math.max(500, 2000 - performance.now())), { once: true });
     }
   }
   document.querySelectorAll("[data-showreel]").forEach((el) => {

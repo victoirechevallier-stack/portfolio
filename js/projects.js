@@ -43,7 +43,7 @@ const SHOWREEL = {
   //            laisser la vidéo seule.
   // ""       : rien ne bouge.
   // Dans les deux cas, tout revient dès qu'on bouge la souris.
-  heroMode: "blend"
+  heroMode: "cinema"
 };
 
 const PROJECTS = [

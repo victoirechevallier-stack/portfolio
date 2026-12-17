@@ -134,13 +134,13 @@ button { font: inherit; color: inherit; }
 .hero__name-ghost { mix-blend-mode: overlay; }
 .hero__name-solid { position: absolute; inset: 0; transition: opacity 1.6s ease; }
 /* Textes qui s'effacent en "mode cinéma" */
-.hero .header, .hero__side, .hero__row { transition: opacity 1.2s ease; }
+.hero .header, .hero__side, .hero__row { transition: opacity 0.8s ease; }
 .hero.is-idle .header, .hero.is-idle .hero__side, .hero.is-idle .hero__row { opacity: 0; }
 .hero.is-idle .hero__name-solid { opacity: 0; }
-.hero--cinema .hero__name { transition: opacity 1.2s ease; }
+.hero--cinema .hero__name { transition: opacity 0.8s ease; }
 .hero--cinema.is-idle .hero__name { opacity: 0; }
 .hero.is-idle { cursor: none; }
-.hero__shade { transition: opacity 1.2s ease; }
+.hero__shade { transition: opacity 0.8s ease; }
 .hero--cinema.is-idle .hero__shade { opacity: 0; }
 /* Écran d'ordinateur peu haut : le texte vertical toucherait l'accroche */
 @media (max-height: 760px) { .hero__side { display: none; } }
