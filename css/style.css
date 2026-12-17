@@ -96,8 +96,8 @@ button { font: inherit; color: inherit; }
   position: absolute; top: 50%; left: 50%;
   width: 100vw; height: 56.25vw;          /* 16:9 */
   min-width: 177.78vh; min-height: 100%;
-  /* scale(1.25) : pousse le titre et le logo YouTube hors du cadre */
-  transform: translate(-50%, -50%) scale(1.25);
+  /* scale(1.17) : le minimum pour pousser le titre et le logo YouTube hors du cadre */
+  transform: translate(-50%, -50%) scale(1.17);
   border: 0; pointer-events: none;
 }
 .hero__shade {
