@@ -40,6 +40,19 @@ const SHOWREEL = {
 
 const PROJECTS = [
   {
+    // Le showreel complet, en tête des Selected works
+    youtubeId: "2rMSFUkG7C4",
+    client: "Showreel",
+    title: "Filmmaker Showreel",
+    role: "Direction · Cinematography · Post-production",
+    category: "",   // vide = visible seulement dans "All"
+    format: "horizontal",
+    year: "",
+    description: "Commercials, brand content and narrative work — from direction and cinematography to editing and motion design.",
+    featured: true,
+    thumbnail: ""
+  },
+  {
     // DUO : une même pub, deux versions
     videos: [
       { youtubeId: "bvGEuuMzJfc", label: "August" },
@@ -105,7 +118,7 @@ const PROJECTS = [
     format: "vertical",
     year: "2023",
     description: "A vertical talk format for 7L, the Paris bookshop by Chanel.",
-    featured: true,
+    featured: false,
     thumbnail: ""
   },
   {

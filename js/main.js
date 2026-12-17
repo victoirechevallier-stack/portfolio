@@ -429,7 +429,7 @@
       e.stopPropagation();
       openPlayer([{
         youtubeId: SHOWREEL.youtubeId, client: "Victoire Chevallier", title: "Showreel",
-        role: "Director · DoP · Post-production", category: "", format: "horizontal",
+        role: "Direction · Cinematography · Post-production", category: "", format: "horizontal",
         year: "", description: ""
       }], 0);
     });

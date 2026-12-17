@@ -218,7 +218,7 @@ button { font: inherit; color: inherit; }
 /* ---------- 10. Page About */
 .about { padding: 80px var(--pad); display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start; }
 .about__portrait {
-  flex: 1 1 340px; max-width: 520px; aspect-ratio: 4 / 5;
+  flex: 1 1 340px; max-width: 480px; aspect-ratio: 1 / 1;
   border-radius: var(--radius); overflow: hidden; background: var(--tile);
 }
 .about__portrait img { width: 100%; height: 100%; object-fit: cover; }
