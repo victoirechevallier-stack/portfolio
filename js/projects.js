@@ -35,7 +35,15 @@ const SHOWREEL = {
   // (optionnel) Une boucle courte de 15–30 s, muette, en .mp4, pour le fond de
   // la Home. Si vide, la bande-démo YouTube est utilisée en fond.
   // Exemple : "assets/showreel-loop.mp4"
-  loopVideo: ""
+  loopVideo: "",
+  // Comportement du nom sur la vidéo d'accueil :
+  // "blend"  : le nom est blanc à l'arrivée, puis devient translucide (mélangé
+  //            à la vidéo) quand elle démarre ; les autres textes s'effacent.
+  // "cinema" : après quelques secondes, tout s'efface (nom compris) pour
+  //            laisser la vidéo seule.
+  // ""       : rien ne bouge.
+  // Dans les deux cas, tout revient dès qu'on bouge la souris.
+  heroMode: "blend"
 };
 
 const PROJECTS = [

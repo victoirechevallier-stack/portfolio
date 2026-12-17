@@ -125,10 +125,25 @@ button { font: inherit; color: inherit; }
 }
 .hero__tagline { margin: 0; max-width: 420px; font-size: 18px; line-height: 1.4; }
 .hero__name {
-  margin: 0; font-family: var(--font-display); font-weight: 800;
-  font-size: clamp(64px, 14.2vw, 210px); line-height: 0.82;
+  position: relative; margin: 0; font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(40px, 7vw, 104px); line-height: 0.9;
   text-transform: uppercase; letter-spacing: -0.01em;
 }
+.hero__name span { display: block; }
+/* Deux couches : une translucide (mélangée à la vidéo) + une blanche par-dessus */
+.hero__name-ghost { mix-blend-mode: overlay; }
+.hero__name-solid { position: absolute; inset: 0; transition: opacity 1.6s ease; }
+/* Textes qui s'effacent en "mode cinéma" */
+.hero .header, .hero__side, .hero__row { transition: opacity 1.2s ease; }
+.hero.is-idle .header, .hero.is-idle .hero__side, .hero.is-idle .hero__row { opacity: 0; }
+.hero.is-idle .hero__name-solid { opacity: 0; }
+.hero--cinema .hero__name { transition: opacity 1.2s ease; }
+.hero--cinema.is-idle .hero__name { opacity: 0; }
+.hero.is-idle { cursor: none; }
+.hero__shade { transition: opacity 1.2s ease; }
+.hero--cinema.is-idle .hero__shade { opacity: 0; }
+/* Écran d'ordinateur peu haut : le texte vertical toucherait l'accroche */
+@media (max-height: 760px) { .hero__side { display: none; } }
 
 /* ---------- 6. Boutons */
 .btn {
@@ -346,4 +361,5 @@ button { font: inherit; color: inherit; }
   html { scroll-behavior: auto; }
   .halo, .tile__media, .tile__media img { transition: none; }
   .tile:hover .tile__media, .tile:hover img { transform: none; }
+  .hero__name-solid, .hero .header, .hero__side, .hero__row, .hero--cinema .hero__name { transition: none; }
 }

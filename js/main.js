@@ -404,6 +404,30 @@
      5. BANDE-DÉMO EN FOND DE LA HOME + bouton "Watch the showreel"
      ====================================================================== */
   const heroVideo = document.getElementById("hero-video");
+  const hero = document.querySelector(".hero");
+
+  // Mode du nom sur la vidéo : réglage dans projects.js, ou ?hero=cinema dans l'adresse pour tester
+  const urlMode = new URLSearchParams(location.search).get("hero");
+  const heroMode = urlMode !== null ? urlMode : (typeof SHOWREEL !== "undefined" && SHOWREEL.heroMode) || "";
+  let idleTimer = 0, heroReady = false;
+  function goIdle() { if (hero && heroReady) hero.classList.add("is-idle"); }
+  function wake() {
+    if (!hero || !heroReady) return;
+    hero.classList.remove("is-idle");
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(goIdle, 3500);
+  }
+  function heroStarted(delay) {
+    if (!hero || !heroMode || heroReady) return;
+    heroReady = true;
+    idleTimer = setTimeout(goIdle, delay);
+  }
+  if (hero && heroMode) {
+    if (heroMode === "cinema") hero.classList.add("hero--cinema");
+    ["pointermove", "pointerdown", "keydown", "scroll"].forEach((ev) =>
+      window.addEventListener(ev, wake, { passive: true }));
+  }
+
   if (heroVideo && typeof SHOWREEL !== "undefined") {
     if (SHOWREEL.loopVideo) {
       const v = document.createElement("video");
@@ -411,6 +435,7 @@
       v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
       v.setAttribute("aria-hidden", "true");
       heroVideo.appendChild(v);
+      v.addEventListener("playing", () => heroStarted(800), { once: true });
       if (reduceMotion.matches) v.pause();
     } else {
       const id = SHOWREEL.youtubeId;
@@ -421,6 +446,9 @@
       f.tabIndex = -1;
       f.setAttribute("aria-hidden", "true");
       heroVideo.appendChild(f);
+      // Sans l'API YouTube on ne sait pas exactement quand la vidéo démarre :
+      // on attend le chargement du lecteur + un petit délai
+      f.addEventListener("load", () => heroStarted(2500), { once: true });
     }
   }
   document.querySelectorAll("[data-showreel]").forEach((el) => {
