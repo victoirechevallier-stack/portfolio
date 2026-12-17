@@ -73,3 +73,8 @@ Ensuite, va sur http://localhost:8000 dans ton navigateur.
 
 - `about.html` : la phrase sur ta vision et le détail « Post » (`[Editing, color grading…]`)
 - `js/projects.js` : vrais titres, rôles, années, IDs YouTube, descriptions
+
+## Mise à jour du site
+
+À chaque modification, mets à jour le numéro `?v=…` à la fin des liens vers `css/style.css`, `js/projects.js` et `js/main.js` dans les 3 pages HTML (n'importe quel nouveau nombre). Sinon, les navigateurs peuvent garder l'ancienne version jusqu'à 10 minutes.
+Pour voir tout de suite la dernière version sur ton Mac : **Cmd + Maj + R** dans le navigateur.
