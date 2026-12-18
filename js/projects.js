@@ -38,6 +38,11 @@ const SHOWREEL = {
   loopVideo: "assets/showreel-loop.mp4",
   // (optionnel) Image affichée le temps que la boucle charge (1re image de la vidéo)
   loopPoster: "assets/showreel-loop-poster.jpg",
+  // (optionnel) Version verticale 9:16 de la boucle, affichée sur téléphone
+  // (écran en mode portrait). Si vide, la version 16:9 est utilisée partout.
+  // Exemple : "assets/showreel-loop-mobile.mp4"
+  loopVideoMobile: "",
+  loopPosterMobile: "",
   // Comportement du nom sur la vidéo d'accueil :
   // "blend"  : le nom est blanc à l'arrivée, puis devient translucide (mélangé
   //            à la vidéo) quand elle démarre ; les autres textes s'effacent.

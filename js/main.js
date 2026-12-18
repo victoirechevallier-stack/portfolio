@@ -435,9 +435,27 @@
       v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
       v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
       v.preload = "auto";
-      if (SHOWREEL.loopPoster) v.poster = SHOWREEL.loopPoster;
+      // Téléphone (écran vertical) : version 9:16 si elle existe
+      const portrait = window.matchMedia("(orientation: portrait) and (max-width: 900px)");
+      const pick = () => {
+        const mobile = portrait.matches && SHOWREEL.loopVideoMobile;
+        return {
+          src: mobile ? SHOWREEL.loopVideoMobile : SHOWREEL.loopVideo,
+          poster: (mobile ? SHOWREEL.loopPosterMobile : SHOWREEL.loopPoster) || ""
+        };
+      };
+      const first = pick();
+      if (first.poster) v.poster = first.poster;
       v.autoplay = !reduceMotion.matches;
-      v.src = SHOWREEL.loopVideo;
+      v.src = first.src;
+      // Si on tourne le téléphone ou la tablette, on change de version
+      portrait.addEventListener("change", () => {
+        const next = pick();
+        if (v.getAttribute("src") === next.src) return;
+        v.poster = next.poster;
+        v.src = next.src;
+        if (!reduceMotion.matches) v.play().catch(() => {});
+      });
       v.setAttribute("aria-hidden", "true");
       heroVideo.appendChild(v);
       v.addEventListener("playing", () => heroStarted(2000), { once: true });
