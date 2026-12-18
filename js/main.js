@@ -431,8 +431,13 @@
   if (heroVideo && typeof SHOWREEL !== "undefined") {
     if (SHOWREEL.loopVideo) {
       const v = document.createElement("video");
+      // Sur iPhone, la lecture automatique exige "muted" et "playsinline" AVANT la source
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+      v.preload = "auto";
+      if (SHOWREEL.loopPoster) v.poster = SHOWREEL.loopPoster;
+      v.autoplay = !reduceMotion.matches;
       v.src = SHOWREEL.loopVideo;
-      v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
       v.setAttribute("aria-hidden", "true");
       heroVideo.appendChild(v);
       v.addEventListener("playing", () => heroStarted(2000), { once: true });
