@@ -15,7 +15,7 @@
                    ]
    - client      : la marque ou la production
    - title       : le titre du film
-   - role        : ton rôle (ex : "Director, DoP")
+   - role        : ton rôle (ex : "Direction · Cinematography · Post-production", séparés par " · ")
    - category    : "commercial" (Commercial & Brand) ou "narrative" (Narrative)
                    ou les deux : ["commercial", "narrative"]
    - format      : "horizontal" (16:9) ou "vertical" (9:16)
@@ -75,7 +75,7 @@ const PROJECTS = [
     ],
     client: "Cheerz",
     title: "Advertising Campaign 2025",
-    role: "Direction, Post-production",
+    role: "Direction · Post-production",
     category: "commercial",
     format: "horizontal",
     year: "2025",
@@ -87,7 +87,7 @@ const PROJECTS = [
     youtubeId: "iTnPeitEMEY",
     client: "OCUS",
     title: "Behind The Lens — A Photographer's Journey",
-    role: "Production, Art Direction",
+    role: "Production · Art Direction",
     category: ["commercial", "narrative"],
     format: "horizontal",
     year: "2022",
@@ -116,7 +116,7 @@ const PROJECTS = [
     ],
     client: "Cheerz",
     title: "Advertising Campaign 2022",
-    role: "Direction & Cinematography, Post-production",
+    role: "Direction · Cinematography · Post-production",
     category: "commercial",
     format: "horizontal",
     year: "2022",
@@ -128,7 +128,7 @@ const PROJECTS = [
     youtubeId: "ikjCUe_uwpg",
     client: "Chanel",
     title: "7L by Chanel — Stéphane Guénier's Talk",
-    role: "Direction & Cinematography, Post-production",
+    role: "Direction · Cinematography · Post-production",
     category: "commercial",
     format: "vertical",
     year: "2023",
@@ -156,7 +156,7 @@ const PROJECTS = [
     ],
     client: "Cheerz",
     title: "TV Billboards 2024",
-    role: "Direction & Cinematography, Post-production",
+    role: "Direction · Cinematography · Post-production",
     category: "commercial",
     format: "horizontal",
     year: "2024",
@@ -172,7 +172,7 @@ const PROJECTS = [
     ],
     client: "Cheerz",
     title: "Valentine's Day Digital Campaign 2025",
-    role: "Direction & Cinematography, Post-production",
+    role: "Direction · Cinematography · Post-production",
     category: "commercial",
     format: "vertical",
     year: "2025",
@@ -184,7 +184,7 @@ const PROJECTS = [
     youtubeId: "0EWEM9fN7tk",
     client: "Cheerz",
     title: "Valentine's Day Teaser 2026",
-    role: "Direction & Cinematography, Post-production",
+    role: "Direction · Cinematography · Post-production",
     category: "commercial",
     format: "vertical",
     year: "2026",

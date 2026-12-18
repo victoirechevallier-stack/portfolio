@@ -363,7 +363,7 @@
     loadVideo();
     ui.count.textContent = list.length > 1
       ? `${String(index + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}` : "";
-    ui.kicker.textContent = [p.client, p.role].filter(Boolean).join(" · ");
+    ui.kicker.textContent = [p.client, p.role].filter(Boolean).join(" — ");
     ui.title.textContent = p.title;
     ui.format.textContent = [catLabel(p), p.year].filter(Boolean).join(" · ");
     ui.desc.textContent = p.description || "";
