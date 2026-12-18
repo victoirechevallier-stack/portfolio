@@ -102,7 +102,7 @@ const PROJECTS = [
     role: "Cinematography",
     category: "narrative",
     format: "horizontal",
-    year: "[Year]",
+    year: "",
     description: "A selection of narrative work as director of photography.",
     featured: true,
     thumbnail: ""
