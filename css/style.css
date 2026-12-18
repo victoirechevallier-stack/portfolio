@@ -253,19 +253,22 @@ button { font: inherit; color: inherit; }
 .skill__desc { font-size: 14px; color: var(--text-soft); }
 /* Photos de tournage sous la bio */
 .bts { padding: 0 var(--pad) 96px; }
-.bts__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.bts__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
 .bts__grid img {
   display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
   border-radius: var(--radius); background: var(--tile);
 }
-@media (max-width: 640px) {
-  /* Sur téléphone : les photos glissent horizontalement */
+@media (max-width: 900px) {
+  /* Tablette et téléphone : les photos glissent horizontalement */
   .bts__grid {
     display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
     margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); scrollbar-width: none;
   }
   .bts__grid::-webkit-scrollbar { display: none; }
-  .bts__grid img { flex: 0 0 78%; min-width: 0; scroll-snap-align: center; }
+  .bts__grid img { flex: 0 0 40%; min-width: 0; scroll-snap-align: center; }
+}
+@media (max-width: 640px) {
+  .bts__grid img { flex-basis: 78%; }
 }
 .contact-block { padding: 96px var(--pad); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 32px; }
 .contact-block__kicker { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #d6d6dc; }
