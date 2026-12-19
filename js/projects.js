@@ -146,7 +146,7 @@ const PROJECTS = [
     year: "2026",
     description: "A narrative short film made 100% with AI.",
     featured: true,
-    thumbnail: ""
+    thumbnail: "assets/thumb-space-oddy-slay.jpg"
   },
   {
     // DUO : deux billboards TV

@@ -382,3 +382,6 @@ button { font: inherit; color: inherit; }
   .tile:hover .tile__media, .tile:hover img { transform: none; }
   .hero__name-solid, .hero .header, .hero__side, .hero__row, .hero--cinema .hero__name { transition: none; }
 }
+
+.footer__small a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.footer__small a:hover { color: var(--text); }
