@@ -59,6 +59,8 @@ Pour un rendu plus « cinéma » : exporte une boucle muette de 10 à 20 s (MP4,
 loopVideo: "assets/showreel-loop.mp4"
 ```
 
+Sur les petits écrans (téléphones), le site charge une version allégée en 720p (`loopVideoLight: "assets/showreel-loop-light.mp4"`). Si tu changes la boucle, pense à refaire aussi cette version légère (ou demande-moi de le faire), sinon les téléphones afficheront l'ancienne boucle.
+
 ## Voir le site sur ton Mac
 
 Ouvre le Terminal dans le dossier du site, puis lance :

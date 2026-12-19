@@ -38,6 +38,9 @@ const SHOWREEL = {
   loopVideo: "assets/showreel-loop.mp4",
   // (optionnel) Image affichée le temps que la boucle charge (1re image de la vidéo)
   loopPoster: "assets/showreel-loop-poster.jpg",
+  // (optionnel) Version allégée (720p) de la même boucle, chargée sur les petits
+  // écrans (téléphones, petites tablettes) pour économiser les données mobiles
+  loopVideoLight: "assets/showreel-loop-light.mp4",
   // (optionnel) Version verticale 9:16 de la boucle, affichée sur téléphone
   // (écran en mode portrait). Si vide, la version 16:9 est utilisée partout.
   // Exemple : "assets/showreel-loop-mobile.mp4"

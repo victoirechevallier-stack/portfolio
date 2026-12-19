@@ -246,7 +246,7 @@
     let k = 0;
     rows.forEach((r) => {
       const row = document.createElement("div");
-      row.className = "row row--" + r.type;
+      row.className = "row row--" + r.type + (r.type === "h" && r.cols === 1 ? " row--single" : "");
       row.style.setProperty("--cols", r.cols);
       r.items.forEach((it) => {
         row.appendChild(createTile(ordered[k], k, ordered));
@@ -437,10 +437,13 @@
       v.preload = "auto";
       // Téléphone (écran vertical) : version 9:16 si elle existe
       const portrait = window.matchMedia("(orientation: portrait) and (max-width: 900px)");
+      // Petit écran : version allégée de la boucle 16:9 si elle existe
+      const small = window.matchMedia("(max-width: 900px)");
       const pick = () => {
         const mobile = portrait.matches && SHOWREEL.loopVideoMobile;
+        const wide = (small.matches && SHOWREEL.loopVideoLight) || SHOWREEL.loopVideo;
         return {
-          src: mobile ? SHOWREEL.loopVideoMobile : SHOWREEL.loopVideo,
+          src: mobile ? SHOWREEL.loopVideoMobile : wide,
           poster: (mobile ? SHOWREEL.loopPosterMobile : SHOWREEL.loopPoster) || ""
         };
       };
@@ -449,13 +452,15 @@
       v.autoplay = !reduceMotion.matches;
       v.src = first.src;
       // Si on tourne le téléphone ou la tablette, on change de version
-      portrait.addEventListener("change", () => {
+      const swap = () => {
         const next = pick();
         if (v.getAttribute("src") === next.src) return;
         v.poster = next.poster;
         v.src = next.src;
         if (!reduceMotion.matches) v.play().catch(() => {});
-      });
+      };
+      portrait.addEventListener("change", swap);
+      small.addEventListener("change", swap);
       v.setAttribute("aria-hidden", "true");
       heroVideo.appendChild(v);
       v.addEventListener("playing", () => heroStarted(2000), { once: true });
