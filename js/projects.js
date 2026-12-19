@@ -65,7 +65,7 @@ const PROJECTS = [
     year: "",
     description: "Commercials, brand content and narrative work — from direction and cinematography to editing and motion design.",
     featured: true,
-    thumbnail: ""
+    thumbnail: "assets/thumb-showreel.jpg"
   },
   {
     // DUO : une même pub, deux versions
