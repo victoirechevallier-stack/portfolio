@@ -24,6 +24,8 @@
    - featured    : true = le projet apparaît dans "Selected works" sur la Home
                    (les 6 premiers marqués true sont affichés)
    - thumbnail   : (optionnel) chemin d'une image perso, ex : "assets/chanel.jpg"
+   - preview     : (optionnel) court extrait muet (4–8 s, MP4) qui s'anime au survol
+                   (ou au défilement sur téléphone), ex : "assets/previews/chanel.mp4"
                    Si vide, la miniature YouTube est utilisée automatiquement.
 
    L'ordre de la liste = l'ordre d'affichage sur le site.
@@ -68,6 +70,7 @@ const PROJECTS = [
     year: "",
     description: "Commercials, brand content and narrative work — from direction and cinematography to editing and motion design.",
     featured: true,
+    preview: "assets/previews/showreel.mp4",
     thumbnail: "assets/thumb-showreel.jpg?v=202612191125"
   },
   {

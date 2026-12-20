@@ -44,6 +44,7 @@ Ouvre `js/projects.js`. Chaque projet est un bloc entre `{ }` :
 - **ID YouTube** : dans `https://youtu.be/2rMSFUkG7C4`, l'ID est `2rMSFUkG7C4`. Pour un Short (`youtube.com/shorts/W-9VuntvOms`), c'est `W-9VuntvOms`. Les vidéos « non répertoriées » fonctionnent.
 - **Ordre** : les projets s'affichent dans l'ordre du fichier.
 - **Miniature perso** : mets l'image dans `assets/` et écris `thumbnail: "assets/mon-image.jpg"`.
+- **Aperçu animé** : un extrait muet de 4 à 8 s (MP4, environ 1 Mo) dans `assets/previews/`, puis `preview: "assets/previews/mon-extrait.mp4"`. Il s'anime au survol sur ordinateur, et quand la vignette passe au milieu de l'écran sur téléphone.
 - Attention aux virgules entre les blocs et aux guillemets `"…"`.
 
 ## Portrait

@@ -138,6 +138,66 @@
     return img;
   }
 
+  // ---------- Aperçu animé des vignettes (champ "preview" dans projects.js)
+  // Ordinateur : lecture au survol. Téléphone/tablette : la vignette la plus
+  // visible à l'écran s'anime pendant le défilement (une seule à la fois).
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  const previewTiles = new Map(); // vignette -> part visible (0 à 1)
+  let activePreview = null;
+
+  function startPreview(tile) {
+    const v = tile._preview;
+    if (!v) return;
+    if (!v.getAttribute("src")) v.src = v.dataset.src;
+    const p = v.play();
+    if (p) p.then(() => tile.classList.add("is-previewing")).catch(() => {});
+  }
+  function stopPreview(tile) {
+    const v = tile._preview;
+    if (!v) return;
+    tile.classList.remove("is-previewing");
+    v.pause();
+  }
+  function pickVisiblePreview() {
+    let best = null, bestRatio = 0.6; // au moins 60 % de la vignette à l'écran
+    previewTiles.forEach((ratio, tile) => {
+      if (tile.isConnected && ratio >= bestRatio) { best = tile; bestRatio = ratio; }
+    });
+    if (best === activePreview) return;
+    if (activePreview) stopPreview(activePreview);
+    activePreview = best;
+    if (best) startPreview(best);
+  }
+  const previewObserver = !canHover && !saveData && "IntersectionObserver" in window
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((en) => previewTiles.set(en.target, en.isIntersecting ? en.intersectionRatio : 0));
+        pickVisiblePreview();
+      }, { threshold: [0, 0.3, 0.6, 0.8, 1] })
+    : null;
+
+  function addPreview(tile, media, src) {
+    if (!canHover && !previewObserver) return;
+    const v = document.createElement("video");
+    v.className = "tile__preview";
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+    v.preload = "none";
+    v.dataset.src = src; // chargée seulement au premier survol / affichage
+    v.setAttribute("aria-hidden", "true");
+    media.appendChild(v);
+    tile._preview = v;
+    tile.classList.add("tile--has-preview");
+    if (canHover) {
+      tile.addEventListener("mouseenter", () => startPreview(tile));
+      tile.addEventListener("mouseleave", () => stopPreview(tile));
+      tile.addEventListener("focus", () => startPreview(tile));
+      tile.addEventListener("blur", () => stopPreview(tile));
+    } else {
+      previewObserver.observe(tile);
+    }
+  }
+
   // opts.forceH : vignette 16:9 même pour une vidéo verticale (Home)
   function createTile(p, index, list, opts = {}) {
     const vids = videosOf(p);
@@ -161,6 +221,7 @@
     panel.appendChild(thumbImg(vids[0].youtubeId, p.thumbnail));
     panels.appendChild(panel);
     media.appendChild(panels);
+    if (p.preview && !reduceMotion.matches) addPreview(btn, media, p.preview);
 
     const cat = document.createElement("span");
     cat.className = "tile__cat";
