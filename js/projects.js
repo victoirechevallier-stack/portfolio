@@ -99,6 +99,7 @@ const PROJECTS = [
     year: "2022",
     description: "A documentary-style brand film for OCUS, following a photographer at work.",
     featured: true,
+    preview: "assets/previews/behind-the-lens.mp4?v=202612202201",
     thumbnail: ""
   },
   {
