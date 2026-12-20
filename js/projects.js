@@ -70,7 +70,7 @@ const PROJECTS = [
     year: "",
     description: "Commercials, brand content and narrative work — from direction and cinematography to editing and motion design.",
     featured: true,
-    preview: "assets/previews/showreel.mp4?v=202612202145",
+    preview: "assets/previews/showreel.mp4?v=202612202154",
     thumbnail: "assets/thumb-showreel.jpg?v=202612191125"
   },
   {
