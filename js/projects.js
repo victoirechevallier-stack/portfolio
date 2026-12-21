@@ -155,6 +155,7 @@ const PROJECTS = [
     year: "2026",
     description: "A narrative short film made 100% with AI.",
     featured: true,
+    preview: "assets/previews/space-oddy-slay.mp4?v=202612211157",
     thumbnail: "assets/thumb-space-oddy-slay.jpg"
   },
   {
