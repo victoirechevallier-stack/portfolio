@@ -112,6 +112,7 @@ const PROJECTS = [
     year: "",
     description: "A selection of narrative work as director of photography.",
     featured: true,
+    preview: "assets/previews/dop-showreel.mp4?v=202612211057",
     thumbnail: ""
   },
   {
