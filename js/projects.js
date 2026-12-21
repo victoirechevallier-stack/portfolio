@@ -89,8 +89,8 @@ const PROJECTS = [
   {
     // DUO : une même pub, deux versions
     videos: [
-      { youtubeId: "bvGEuuMzJfc", label: "August" },
-      { youtubeId: "HaUALdnqMPQ", label: "Christmas" }
+      { youtubeId: "HaUALdnqMPQ", label: "Christmas" },
+      { youtubeId: "bvGEuuMzJfc", label: "August" }
     ],
     client: "Cheerz",
     title: "Advertising Campaign 2025",
@@ -100,6 +100,7 @@ const PROJECTS = [
     year: "2025",
     description: "One commercial, two variants: Cheerz's 2025 campaign, released in August and adapted for Christmas — family moments shared around a photo book.",
     featured: true,
+    preview: "assets/previews/campaign-2025.mp4?v=202612211107",
     thumbnail: ""
   },
   {

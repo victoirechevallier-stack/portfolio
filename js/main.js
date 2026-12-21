@@ -377,6 +377,8 @@
     format: player.querySelector(".player__format"),
     desc: player.querySelector(".player__desc"),
     versions: player.querySelector(".player__versions"),
+    meta: player.querySelector(".player__meta"),
+    layout: player.querySelector(".player__layout"),
     prev: player.querySelector(".player__arrow--prev"),
     next: player.querySelector(".player__arrow--next")
   };
@@ -411,12 +413,23 @@
     ui.versions.innerHTML = "";
     ui.versions.hidden = vids.length < 2;
     player.classList.toggle("player--group", vids.length > 1);
+    // Vidéo horizontale : les boutons passent au-dessus de la vidéo (plus visibles) ;
+    // vidéo verticale : ils restent dans la colonne de texte à droite
+    if (p.format === "vertical") ui.meta.appendChild(ui.versions);
+    else ui.layout.insertBefore(ui.versions, ui.frame);
     if (vids.length > 1) {
+      const lab = document.createElement("span");
+      lab.className = "player__versions-label";
+      lab.textContent = vids.length === 2 ? "2 versions" : `${vids.length} films`;
+      ui.versions.appendChild(lab);
       vids.forEach((v, i) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "player__version";
-        b.textContent = v.label || `Part ${i + 1}`;
+        const num = document.createElement("span");
+        num.className = "player__version-num";
+        num.textContent = String(i + 1);
+        b.append(num, document.createTextNode(v.label || `Part ${i + 1}`));
         b.addEventListener("click", (e) => { e.stopPropagation(); current.v = i; loadVideo(); });
         ui.versions.appendChild(b);
       });

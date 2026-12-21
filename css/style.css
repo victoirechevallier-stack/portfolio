@@ -353,15 +353,27 @@ button { font: inherit; color: inherit; }
 /* Duo / série : la vidéo laisse un peu de place aux boutons de versions */
 .player--group:not(.player--vertical) .player__frame,
 .player--group:not(.player--vertical) .player__info { width: min(calc(100vw - 2 * var(--pad) - 200px), 1640px, calc((100vh - 290px) * 16 / 9)); }
-.player__versions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.player__versions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
 .player__versions[hidden] { display: none; }
-.player__version {
-  min-height: 36px; padding: 0 16px; border-radius: 999px; cursor: pointer;
-  background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,.35);
-  font: 600 13px var(--font-body);
+/* Au-dessus d'une vidéo horizontale : même largeur que la vidéo */
+.player__layout > .player__versions { margin-top: 0; width: min(calc(100vw - 2 * var(--pad) - 200px), 1640px, calc((100vh - 290px) * 16 / 9)); }
+.player__versions-label {
+  margin-right: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--text-soft);
 }
-.player__version:hover { border-color: #fff; }
+.player__version {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px; padding: 0 20px 0 8px; border-radius: 999px; cursor: pointer;
+  background: rgba(255,255,255,.1); color: var(--text); border: 1px solid rgba(255,255,255,.45);
+  font: 600 15px var(--font-body); transition: background .2s, border-color .2s;
+}
+.player__version-num {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255,255,255,.2); font-size: 13px;
+}
+.player__version:hover { border-color: #fff; background: rgba(255,255,255,.18); }
 .player__version[aria-pressed="true"] { background: #fff; color: #0b0b0d; border-color: #fff; }
+.player__version[aria-pressed="true"] .player__version-num { background: #0b0b0d; color: #fff; }
 
 /* ---------- 13. Mobile et tablette */
 @media (max-width: 900px) {
@@ -372,8 +384,13 @@ button { font: inherit; color: inherit; }
   .player--vertical .player__layout { flex-direction: column; align-items: center; gap: 20px; }
   .player--vertical .player__frame { height: min(70vh, 640px); }
   .player--vertical .player__info { width: min(100%, 520px); }
-  .player__frame, .player__info { width: min(calc(100vw - 2 * var(--pad)), calc((100vh - 260px) * 16 / 9)); }
+  .player__frame, .player__info, .player__layout > .player__versions,
+  .player--group:not(.player--vertical) .player__frame,
+  .player--group:not(.player--vertical) .player__info { width: min(calc(100vw - 2 * var(--pad)), calc((100vh - 260px) * 16 / 9)); }
   .player--vertical .player__frame { width: auto; }
+  .player__versions { gap: 8px; }
+  .player__versions-label { flex-basis: 100%; margin: 0 0 2px; }
+  .player__version { min-height: 40px; font-size: 14px; padding-right: 16px; }
 }
 @media (max-width: 640px) {
   .hero__side { display: none; }
