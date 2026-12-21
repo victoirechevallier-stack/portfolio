@@ -202,6 +202,7 @@ const PROJECTS = [
     year: "2026",
     description: "A vertical teaser for Cheerz's Valentine's Day 2026 campaign.",
     featured: false,
+    preview: "assets/previews/valentines-teaser-2026.mp4?v=202612211218",
     thumbnail: ""
   }
 ];
