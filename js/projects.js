@@ -131,6 +131,7 @@ const PROJECTS = [
     year: "2022",
     description: "A three-film campaign for Cheerz, built around family celebrations.",
     featured: true,
+    preview: "assets/previews/campaign-2022.mp4?v=202612211202",
     thumbnail: ""
   },
   {
