@@ -101,7 +101,7 @@ const PROJECTS = [
     description: "One commercial, two variants: Cheerz's 2025 campaign, released in August and adapted for Christmas — family moments shared around a photo book.",
     featured: true,
     preview: "assets/previews/campaign-2025.mp4?v=202612211107",
-    thumbnail: ""
+    thumbnail: "assets/thumb-campaign-2025.jpg?v=202612211113"
   },
   {
     youtubeId: "CWvtndda9Po",
