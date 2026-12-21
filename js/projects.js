@@ -74,6 +74,19 @@ const PROJECTS = [
     thumbnail: "assets/thumb-showreel.jpg?v=202612191125"
   },
   {
+    youtubeId: "iTnPeitEMEY",
+    client: "OCUS",
+    title: "Behind The Lens — A Photographer's Journey",
+    role: "Production · Art Direction",
+    category: ["commercial", "narrative"],
+    format: "horizontal",
+    year: "2022",
+    description: "A documentary-style brand film for OCUS, following a photographer at work.",
+    featured: true,
+    preview: "assets/previews/behind-the-lens.mp4?v=202612202201",
+    thumbnail: ""
+  },
+  {
     // DUO : une même pub, deux versions
     videos: [
       { youtubeId: "bvGEuuMzJfc", label: "August" },
@@ -87,19 +100,6 @@ const PROJECTS = [
     year: "2025",
     description: "One commercial, two variants: Cheerz's 2025 campaign, released in August and adapted for Christmas — family moments shared around a photo book.",
     featured: true,
-    thumbnail: ""
-  },
-  {
-    youtubeId: "iTnPeitEMEY",
-    client: "OCUS",
-    title: "Behind The Lens — A Photographer's Journey",
-    role: "Production · Art Direction",
-    category: ["commercial", "narrative"],
-    format: "horizontal",
-    year: "2022",
-    description: "A documentary-style brand film for OCUS, following a photographer at work.",
-    featured: true,
-    preview: "assets/previews/behind-the-lens.mp4?v=202612202201",
     thumbnail: ""
   },
   {
