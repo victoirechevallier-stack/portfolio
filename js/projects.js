@@ -173,7 +173,8 @@ const PROJECTS = [
     year: "2024",
     description: "Two TV billboards for Cheerz, including a Christmas edition.",
     featured: false,
-    thumbnail: ""
+    preview: "assets/previews/tv-billboards.mp4?v=202612211210",
+    thumbnail: "assets/thumb-tv-billboards.jpg?v=202612211210"
   },
   {
     // DUO vertical : les deux films Valentine's Day 2025
