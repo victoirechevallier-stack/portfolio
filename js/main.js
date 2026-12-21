@@ -139,8 +139,8 @@
   }
 
   // ---------- Aperçu animé des vignettes (champ "preview" dans projects.js)
-  // Ordinateur : lecture au survol. Téléphone/tablette : la vignette la plus
-  // visible à l'écran s'anime pendant le défilement (une seule à la fois).
+  // Ordinateur : lecture au survol. Téléphone/tablette : les vignettes visibles
+  // à l'écran s'animent chacune leur tour pendant le défilement (une à la fois).
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const saveData = !!(navigator.connection && navigator.connection.saveData);
   const previewTiles = new Map(); // vignette -> part visible (0 à 1)
@@ -159,15 +159,35 @@
     tile.classList.remove("is-previewing");
     v.pause();
   }
-  function pickVisiblePreview() {
-    let best = null, bestRatio = 0.6; // au moins 60 % de la vignette à l'écran
-    previewTiles.forEach((ratio, tile) => {
-      if (tile.isConnected && ratio >= bestRatio) { best = tile; bestRatio = ratio; }
-    });
-    if (best === activePreview) return;
+  // Vignettes assez visibles (au moins 60 % à l'écran), dans l'ordre de la page
+  function visiblePreviews() {
+    const list = [];
+    previewTiles.forEach((ratio, tile) => { if (tile.isConnected && ratio >= 0.6) list.push(tile); });
+    return list;
+  }
+  function playPreview(tile) {
+    if (tile === activePreview) return;
     if (activePreview) stopPreview(activePreview);
-    activePreview = best;
-    if (best) startPreview(best);
+    activePreview = tile;
+    if (tile) startPreview(tile);
+  }
+  function pickVisiblePreview() {
+    const list = visiblePreviews();
+    // La vignette en cours continue tant qu'elle reste à l'écran
+    if (activePreview && list.includes(activePreview)) return;
+    // Sinon : la plus visible (à égalité, la première dans la page)
+    let best = null, bestRatio = 0;
+    list.forEach((tile) => { const r = previewTiles.get(tile); if (r > bestRatio + 0.01) { best = tile; bestRatio = r; } });
+    playPreview(best);
+  }
+  // Fin d'un aperçu : on passe à la vignette visible suivante (chacune son tour)
+  function nextPreview(tile) {
+    if (tile !== activePreview) return;
+    const list = visiblePreviews();
+    const i = list.indexOf(tile);
+    const next = list.length > 1 && i !== -1 ? list[(i + 1) % list.length] : tile;
+    if (next === tile) { tile._preview.currentTime = 0; startPreview(tile); }
+    else playPreview(next);
   }
   const previewObserver = !canHover && !saveData && "IntersectionObserver" in window
     ? new IntersectionObserver((entries) => {
@@ -194,6 +214,8 @@
       tile.addEventListener("focus", () => startPreview(tile));
       tile.addEventListener("blur", () => stopPreview(tile));
     } else {
+      v.loop = false; // sur téléphone, les aperçus visibles jouent chacun leur tour
+      v.addEventListener("ended", () => nextPreview(tile));
       previewObserver.observe(tile);
     }
   }
