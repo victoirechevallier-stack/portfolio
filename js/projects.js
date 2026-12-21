@@ -191,6 +191,7 @@ const PROJECTS = [
     year: "2025",
     description: "Two vertical films for Cheerz's Valentine's Day 2025 social media campaign.",
     featured: false,
+    preview: "assets/previews/valentines-2025.mp4?v=202612211230",
     thumbnail: ""
   },
   {
