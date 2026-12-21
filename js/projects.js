@@ -144,7 +144,8 @@ const PROJECTS = [
     year: "2023",
     description: "A vertical talk format for 7L, the Paris bookshop by Chanel.",
     featured: false,
-    thumbnail: ""
+    preview: "assets/previews/chanel-7l.mp4?v=202612211224",
+    thumbnail: "assets/thumb-chanel-7l.jpg?v=202612211224"
   },
   {
     youtubeId: "QAbq5SVr-Zc",
