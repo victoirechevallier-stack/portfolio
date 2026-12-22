@@ -135,6 +135,18 @@ const PROJECTS = [
     thumbnail: ""
   },
   {
+    youtubeId: "BoLHNZwhsgc",
+    client: "Cheerz",
+    title: "Christmas Collection Teaser 2026",
+    role: "Direction · Cinematography · Post-production",
+    category: "commercial",
+    format: "vertical",
+    year: "2026",
+    description: "A vertical teaser for Cheerz's Christmas Collection 2026.",
+    featured: false,
+    thumbnail: ""
+  },
+  {
     youtubeId: "ikjCUe_uwpg",
     client: "Chanel",
     title: "7L by Chanel — Stéphane Guénier's Talk",
