@@ -144,6 +144,7 @@ const PROJECTS = [
     year: "2026",
     description: "A vertical teaser for Cheerz's Christmas Collection 2026.",
     featured: false,
+    preview: "assets/previews/christmas-teaser-2026.mp4?v=202612221221",
     thumbnail: ""
   },
   {
